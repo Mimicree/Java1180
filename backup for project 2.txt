@@ -1,0 +1,118 @@
+import java.util.Scanner;
+import java.util.Random;
+
+public class Project2 { // class Project2.
+
+    public static String randomQuestion() { //decides which question is asked.
+        Random rnd = new Random();
+        int qRand = rnd.nextInt(4);
+        String roundQ = "";
+
+            if (qRand == 0) {
+                roundQ = ("What is the largest number? ");
+            }
+            if (qRand == 1) {
+                roundQ = ("What is the smallest number? ");
+            }
+            if (qRand == 2) {
+                roundQ = ("What is the sum of all the numbers? ");
+            }
+            if (qRand == 3) {
+                roundQ = ("What is the median number? ");
+            }
+                return roundQ;
+    }
+
+    public static void main(String[] args) { // main.
+        Scanner scnr = new Scanner(System.in);
+        Random rnd = new Random();
+        int i = 0;
+        int p = 0;
+        int runningScore = 0;
+        int clear;
+        int userGuess = 0;
+        int firstNum = 0; 
+        int secondNum = 0;
+        int thirdNum = 0;
+        int correctNumber = 0;
+
+        while (i <= 10) { //running the program 10 times.
+            Object question2Ask = randomQuestion(); //section to check the question being asked with the correct answer.
+                i = i + 1;
+                while (p < 100000) { //checking to make sure each number is unique.
+                    firstNum = rnd.nextInt(100) + 1;
+                    secondNum = rnd.nextInt(100) + 1;
+                    thirdNum = rnd.nextInt(100) + 1;
+            
+                    if (firstNum != secondNum && firstNum != thirdNum && secondNum != thirdNum) { 
+                        System.out.println("The numbers for this round are: " + firstNum + " " + secondNum + " " + thirdNum);
+                        break;
+                    }
+
+                    else {
+                        p = p + 1;
+                    }
+                } //end of unique while loop.
+
+                if (question2Ask.equals("What is the largest number? ")  && firstNum > secondNum && firstNum > thirdNum){
+                    correctNumber = firstNum;
+                }
+                else if (question2Ask.equals("What is the largest number? ") && secondNum > firstNum && secondNum > thirdNum){
+                    correctNumber = secondNum;
+                }
+                else if (question2Ask.equals("What is the largest number? ") && thirdNum > firstNum && thirdNum > secondNum){
+                    correctNumber = thirdNum;
+                }
+                else if (question2Ask.equals("What is the smallest number? ") && firstNum < secondNum && firstNum < thirdNum){
+                    correctNumber = firstNum;
+                }
+                else if (question2Ask.equals("What is the smallest number? ") && secondNum < firstNum && secondNum < thirdNum){
+                    correctNumber = secondNum;
+                }
+                else if (question2Ask.equals("What is the smallest number? ") && thirdNum < firstNum && thirdNum < secondNum){
+                    correctNumber = thirdNum;
+                }
+                else if (question2Ask.equals("What is the sum of all the numbers? ")) {
+                    correctNumber = firstNum + secondNum + thirdNum;
+                }
+                else if (question2Ask.equals("What is the median number? ")) {
+                   correctNumber = secondNum;
+                }
+
+            /* try { // wait three seconds.
+
+                Thread.sleep(3000);
+
+            } // end of try.
+
+            catch (InterruptedException e) { // catch.
+
+                e.printStackTrace();
+
+            } // end of catch.
+
+            for (clear = 0; clear <= 100; ++clear) { // loop1 to clear the screen.
+
+                System.out.println();
+
+            } // end of for loop1.
+            */
+            
+            System.out.print(question2Ask); //prompt with question.
+            userGuess = scnr.nextInt();
+            
+            if (correctNumber == userGuess) { //response for correct answer.
+                System.out.println ("That's right!");
+                 runningScore += 1;
+             }
+             else { //response for incorrect answer.
+                 System.out.println("That's wrong. The correct answer was " + correctNumber);
+             }
+             if (i == 10) { // give user score and end game.
+                 System.out.print("You got " + runningScore + " out of 10 right.");
+                 break;
+             }
+        } // end of while.
+        scnr.close();
+    } // end of main.
+} // end of class Project2.
